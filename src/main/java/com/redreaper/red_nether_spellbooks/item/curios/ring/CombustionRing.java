@@ -1,6 +1,7 @@
 package com.redreaper.red_nether_spellbooks.item.curios.ring;
 
 import com.redreaper.red_nether_spellbooks.init.ModItems;
+import com.redreaper.red_nether_spellbooks.item.curios.necklace.TreacherusNecklace;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.compat.Curios;
 import io.redspace.ironsspellbooks.damage.DamageSources;
@@ -46,9 +47,10 @@ public class CombustionRing extends FlatCooldownPassiveAbilityCurio {
                     if (d < RADIUS_SQR && !DamageSources.isFriendlyFireBetween(serverPlayer, entity)) {
                         var f = 1 - d / (RADIUS_SQR) + .6f * (entity instanceof LivingEntity living ? 1 - living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 1);
                         var impulse = entity.getBoundingBox().getCenter().subtract(serverPlayer.getBoundingBox().getCenter()).normalize().add(0, 0.1, 0).scale(f);
-                        float damage = 5;
+                        float damage = (event.getAmount() * 0.52f);
                         DamageSources.applyDamage(entity, damage, SpellRegistry.FIREBALL_SPELL.get().getDamageSource(serverPlayer, serverPlayer));
                         entity.hurtMarked = true;
+                        serverPlayer.getCooldowns().addCooldown(ModItems.COMBUSTION_RING.get(), CombustionRing.COOLDOWN);
                     }
                 });
 

@@ -1,25 +1,24 @@
 package com.redreaper.red_nether_spellbooks.events;
 
-import com.redreaper.red_nether_spellbooks.events.custom.StandOnFluidEvent;
+import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.init.ModItems;
+import com.redreaper.red_nether_spellbooks.init.ModMobEffects;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.SoulBurnNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.TreacherusNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.WitheredConjurerNecklace;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
-import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
 import net.jadenxgamer.netherexp.registry.JNEAttachmentTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber
 public class ServerEvents {
@@ -67,12 +66,22 @@ public class ServerEvents {
         }
     }
 
+    public static boolean isPhasing(Player player) {
+        return player.hasEffect(ModMobEffects.PHASMO_FORM);
+    }
+
+    private static final String ACTIVE_TAG = RedsNetherSpellbooks.MOD_ID + "_phasing";
+
     @SubscribeEvent
-    public static void onStandOnFluid(StandOnFluidEvent event) {
-        if (!event.getEntity().getItemBySlot(EquipmentSlot.FEET).isEmpty() && event.getEntity().getItemBySlot(EquipmentSlot.FEET).getItem() == ItemRegistry.PYROMANCER_BOOTS.get()) {
-            if (!event.getEntity().isShiftKeyDown() && (event.getFluidState().is(Fluids.LAVA) || event.getFluidState().is(Fluids.FLOWING_LAVA))) {
-                event.setCanceled(true);
-            }
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        boolean server = !player.level().isClientSide;
+
+        if (isPhasing(player)) {
+            player.noPhysics = true;
+            if (server) player.getPersistentData().putBoolean(ACTIVE_TAG, true);
+        } else if (server && player.getPersistentData().getBoolean(ACTIVE_TAG)) {
+            player.getPersistentData().remove(ACTIVE_TAG);
         }
     }
 

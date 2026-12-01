@@ -1,0 +1,10 @@
+{
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "netherexp:entities/banshee"
+    }
+  ],
+  "type": "reds_nether_spellbooks:add_to_table",
+  "loot_table": "reds_nether_spellbooks:entities/additional_banshee_loot"
+}

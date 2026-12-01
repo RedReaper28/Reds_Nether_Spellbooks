@@ -1,6 +1,7 @@
 package com.redreaper.red_nether_spellbooks;
 
 import com.redreaper.red_nether_spellbooks.init.*;
+import com.redreaper.red_nether_spellbooks.loot.ModLootModifiers;
 import io.redspace.ironsspellbooks.render.SpellBookCurioRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -63,9 +64,9 @@ public class RedsNetherSpellbooks {
         ModBlocks.register(modEventBus);
         ModEntities.register(modEventBus);
         ModMobEffects.register(modEventBus);
-        ModLootModifiers.register(modEventBus);
         ModSpells.register(modEventBus);
         ModParticleTypes.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addPackFinders);

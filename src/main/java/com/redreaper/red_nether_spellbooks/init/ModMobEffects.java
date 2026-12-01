@@ -2,6 +2,8 @@ package com.redreaper.red_nether_spellbooks.init;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.effect.IceShatterMobEffect;
+import com.redreaper.red_nether_spellbooks.effect.PhasmoFormEffect;
+import com.redreaper.red_nether_spellbooks.effect.StriderAspectEffect;
 import com.redreaper.red_nether_spellbooks.effect.WraithingWoundsEffect;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModMobEffects {
     public static final DeferredRegister<MobEffect>MOB_EFFECT_DEFERRED_REGISTER = DeferredRegister.create(Registries.MOB_EFFECT, RedsNetherSpellbooks.MOD_ID);
 
+    public static final DeferredHolder<MobEffect, MobEffect> PHASMO_FORM = MOB_EFFECT_DEFERRED_REGISTER.register("phasmo_form", () -> new PhasmoFormEffect(MobEffectCategory.BENEFICIAL, 8924463));
+    public static final DeferredHolder<MobEffect, MobEffect> STRIDER_ASPECT = MOB_EFFECT_DEFERRED_REGISTER.register("strider_aspect", () -> new StriderAspectEffect(MobEffectCategory.BENEFICIAL, 8924463));
     public static final DeferredHolder<MobEffect, MobEffect> WRAITHING_WOUNDS = MOB_EFFECT_DEFERRED_REGISTER.register("wraithing_wounds", () -> new WraithingWoundsEffect(MobEffectCategory.HARMFUL, 2906215));
 
     public static final DeferredHolder<MobEffect, MobEffect> ICE_SHATTER = MOB_EFFECT_DEFERRED_REGISTER.register("ice_shatter", () -> new IceShatterMobEffect(MobEffectCategory.HARMFUL, 0xc8fffe)
