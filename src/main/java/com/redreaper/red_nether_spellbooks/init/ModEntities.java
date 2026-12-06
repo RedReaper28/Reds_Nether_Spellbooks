@@ -4,6 +4,7 @@ import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.entity.living.soul_keeper.SoulKeeperEntity;
 import com.redreaper.red_nether_spellbooks.entity.living.summon.*;
 import com.redreaper.red_nether_spellbooks.entity.pellets.arcane_shotgun_pellet.ArcanePellet;
+import com.redreaper.red_nether_spellbooks.entity.pellets.blood_shotgun_pellet.BloodPellet;
 import com.redreaper.red_nether_spellbooks.entity.spells.banshee_shot.ExtendedWillOWisp;
 import com.redreaper.red_nether_spellbooks.entity.spells.black_icicle.ExtendedBlackIcicle;
 import com.redreaper.red_nether_spellbooks.entity.spells.ebony_shatter.EbonyShatterEntity;
@@ -33,6 +34,12 @@ public class ModEntities {
                     .sized(0.7F, 0.6F).eyeHeight(0.3F)
                     .clientTrackingRange(8)
                     .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "arcane_pellet").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BloodPellet>> BLOOD_PELLET =
+            ENTITIES.register("blood_pellet", () -> EntityType.Builder.<BloodPellet>of(BloodPellet::new, MobCategory.MISC).fireImmune()
+                    .sized(0.7F, 0.6F).eyeHeight(0.3F)
+                    .clientTrackingRange(8)
+                    .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "blood_pellet").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<FireboltPellet>> FIREBOLT_PELLET =
             ENTITIES.register("firebolt_pellet", () -> EntityType.Builder.<FireboltPellet>of(FireboltPellet::new, MobCategory.MISC).fireImmune()

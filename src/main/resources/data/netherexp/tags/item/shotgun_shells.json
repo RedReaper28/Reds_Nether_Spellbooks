@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "reds_nether_spellbooks:arcane_shotgun_shell",
+    "reds_nether_spellbooks:blood_shotgun_shell",
     "reds_nether_spellbooks:firebolt_shotgun_shell"
   ]
 }

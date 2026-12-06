@@ -24,7 +24,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber
 public class CombustionRing extends FlatCooldownPassiveAbilityCurio {
-    public static int COOLDOWN = 10 * 20;
+    public static int COOLDOWN = 5 * 20;
     public static final int RADIUS = 4;
     public static final int RADIUS_SQR = RADIUS * RADIUS;
 

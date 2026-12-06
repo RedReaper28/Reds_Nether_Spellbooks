@@ -2,12 +2,14 @@ package com.redreaper.red_nether_spellbooks.init;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.entity.pellets.arcane_shotgun_pellet.ArcanePellet;
+import com.redreaper.red_nether_spellbooks.entity.pellets.blood_shotgun_pellet.BloodPellet;
 import com.redreaper.red_nether_spellbooks.entity.pellets.firebolt_shotgun_pellet.FireboltPellet;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.QuartzNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.SoulBurnNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.TreacherusNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.WitheredConjurerNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.ring.CombustionRing;
+import com.redreaper.red_nether_spellbooks.item.curios.ring.HauntingRing;
 import com.redreaper.red_nether_spellbooks.item.curios.ring.SpellPowerRing;
 import com.redreaper.red_nether_spellbooks.item.curios.spellbooks.BansheeSpellBookIte;
 import com.redreaper.red_nether_spellbooks.item.curios.spellbooks.TreacherousSpellBookItem;
@@ -24,6 +26,8 @@ public class ModItems {
 
     public static final Supplier<Item> ARCANE_SHELL = ITEMS.register("arcane_shotgun_shell", () ->
             new ShotgunShellItem(ArcanePellet.class, new Item.Properties()));
+    public static final Supplier<Item> BLOOD_SHELL = ITEMS.register("blood_shotgun_shell", () ->
+            new ShotgunShellItem(BloodPellet.class, new Item.Properties()));
 
     public static final Supplier<Item> FIREBOLT_SHELL = ITEMS.register("firebolt_shotgun_shell", () ->
             new ShotgunShellItem(FireboltPellet.class, new Item.Properties()));
@@ -38,6 +42,8 @@ public class ModItems {
             SpellPowerRing::new);
     public static final DeferredHolder<Item, Item> COMBUSTION_RING = ITEMS.register("combustion_ring",
             CombustionRing::new);
+    public static final DeferredHolder<Item, Item> HAUNTING_RING = ITEMS.register("haunting_ring",
+            HauntingRing::new);
 
     public static final DeferredHolder<Item, Item> QUARTZ_PURITY_CHARM = ITEMS.register("quartz_purity_charm",
             QuartzNecklace::new);

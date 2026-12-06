@@ -3,6 +3,7 @@ package com.redreaper.red_nether_spellbooks.events;
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.entity.living.soul_keeper.SoulKeeperRenderer;
 import com.redreaper.red_nether_spellbooks.entity.pellets.arcane_shotgun_pellet.ArcanePelletRenderer;
+import com.redreaper.red_nether_spellbooks.entity.pellets.blood_shotgun_pellet.BloodPelletRenderer;
 import com.redreaper.red_nether_spellbooks.entity.spells.ecto_bomb.SoulBombRenderer;
 import com.redreaper.red_nether_spellbooks.entity.pellets.firebolt_shotgun_pellet.FireboltPelletRenderer;
 import com.redreaper.red_nether_spellbooks.entity.spells.magma_ricochet.MagmaCreamBallRenderer;
@@ -38,6 +39,7 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerRenderer(EntityRenderersEvent.RegisterRenderers event){
         EntityRenderers.register(ModEntities.ARCANE_PELLET.get(), ArcanePelletRenderer::new);
+        EntityRenderers.register(ModEntities.BLOOD_PELLET.get(), BloodPelletRenderer::new);
         EntityRenderers.register(ModEntities.FIREBOLT_PELLET.get(), FireboltPelletRenderer::new);
         EntityRenderers.register(ModEntities.SOUL_FIREBOLT_PROJECTILE.get(), SoulFireboltRenderer::new);
         EntityRenderers.register(ModEntities.TREACHEROUS_FIREBOLT_PROJECTILE.get(), TreacherousFireboltRenderer::new);

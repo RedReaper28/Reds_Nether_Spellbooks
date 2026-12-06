@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "irons_spellbooks:blood_focus"
+    },
+    "X": {
+      "item": "reds_nether_spellbooks:arcane_shotgun_shell"
+    }
+  },
+  "result": {
+    "id": "reds_nether_spellbooks:blood_shotgun_shell",
+    "count": 8
+  }
+}

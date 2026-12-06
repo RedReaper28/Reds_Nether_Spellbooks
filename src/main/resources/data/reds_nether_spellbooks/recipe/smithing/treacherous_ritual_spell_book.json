@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "netherexp:pump_charge_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "irons_spellbooks:blaze_spell_book"
+  },
+  "addition": {
+    "item": "netherexp:spark_of_treachery"
+  },
+  "result": {
+    "id": "reds_nether_spellbooks:treacherous_ritual_spell_book"
+  }
+}

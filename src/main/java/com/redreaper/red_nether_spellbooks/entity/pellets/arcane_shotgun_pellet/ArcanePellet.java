@@ -37,7 +37,6 @@ public class ArcanePellet extends AbstractPellet {
         Entity target = result.getEntity();
         if (getOwner() != null) {
             target.hurt(this.damageSources().source(getDamageSource(), getOwner()), getDamage());
-            target.setRemainingFireTicks(60);
             target.invulnerableTime = 0;
         } else target.hurt(this.damageSources().source(getDamageSource()), getDamage());
         if (!this.level().isClientSide) {
