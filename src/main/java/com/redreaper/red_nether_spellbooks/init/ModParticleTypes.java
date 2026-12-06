@@ -12,6 +12,9 @@ import java.util.function.Supplier;
 public class ModParticleTypes {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, RedsNetherSpellbooks.MOD_ID);
 
+    public static final Supplier<SimpleParticleType> TREACHEROUS_FIRE_PARTICLE = PARTICLE_TYPES.register("treacherous_fire", () -> new SimpleParticleType(false));
+    public static final Supplier<SimpleParticleType> TREACHEROUS_EMBERS_PARTICLE = PARTICLE_TYPES.register("treacherous_embers", () -> new SimpleParticleType(false));
+
     public static final Supplier<SimpleParticleType> SOUL_EMBERS = PARTICLE_TYPES.register("soul_embers", () -> new SimpleParticleType(false));
 
 

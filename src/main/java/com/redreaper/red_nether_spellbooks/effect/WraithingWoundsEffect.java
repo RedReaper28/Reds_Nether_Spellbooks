@@ -31,7 +31,7 @@ public class WraithingWoundsEffect extends MagicMobEffect implements ISyncedMobE
 
         if (entityTarget instanceof Player player) {
             Utils.addEffectStack(player, MobEffectRegistry.SLOWED, 20, 10*20);
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 5*20, 1));
+            Utils.addEffectStack(player, MobEffectRegistry.SLOWED, 3, 10*20);
 
         }
     }

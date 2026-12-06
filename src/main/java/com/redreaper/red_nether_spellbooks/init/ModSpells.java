@@ -1,10 +1,8 @@
 package com.redreaper.red_nether_spellbooks.init;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
-import com.redreaper.red_nether_spellbooks.spells.fire.IgniteSpell;
-import com.redreaper.red_nether_spellbooks.spells.fire.PyroclastDaggersSpell;
-import com.redreaper.red_nether_spellbooks.spells.fire.StriderAspectSpell;
-import com.redreaper.red_nether_spellbooks.spells.fire.SummonBlazesSpell;
+import com.redreaper.red_nether_spellbooks.spells.blood.TreacherousFireboltSpell;
+import com.redreaper.red_nether_spellbooks.spells.fire.*;
 import com.redreaper.red_nether_spellbooks.spells.ice.BlackIcicleSpell;
 import com.redreaper.red_nether_spellbooks.spells.ice.EbonyShatterSpell;
 import com.redreaper.red_nether_spellbooks.spells.necro.*;
@@ -24,8 +22,11 @@ public class ModSpells {
         return SPELLS.register(spell.getSpellName(), () -> spell);
     }
 
+    public static final Supplier<AbstractSpell> TREACHEROUS_FIREBOLT = registerSpell(new TreacherousFireboltSpell());
+
     public static final Supplier<AbstractSpell> STRIDER_ASPECT = registerSpell(new StriderAspectSpell());
     public static final Supplier<AbstractSpell> IGNITE = registerSpell(new IgniteSpell());
+    public static final Supplier<AbstractSpell> MAGMA_RICOCHET = registerSpell(new MagmaRicochetSpell());
     public static final Supplier<AbstractSpell> PYROCLAST_DAGGERS = registerSpell(new PyroclastDaggersSpell());
     public static final Supplier<AbstractSpell> SUMMON_BLAZE = registerSpell(new SummonBlazesSpell());
 

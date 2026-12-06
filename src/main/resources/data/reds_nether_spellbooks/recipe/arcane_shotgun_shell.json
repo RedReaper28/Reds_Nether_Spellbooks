@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W",
+    "#",
+    "N"
+  ],
+  "key": {
+    "W": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "N": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "#": {
+      "tag": "minecraft:coals"
+    }
+  },
+  "result": {
+    "id": "reds_nether_spellbooks:arcane_shotgun_shell",
+    "count": 4
+  }
+}

@@ -13,7 +13,6 @@ import io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.entity.spells.target_area.TargetedAreaEntity;
-import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import io.redspace.ironsspellbooks.spells.TargetedTargetAreaCastData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -34,7 +33,7 @@ public class IgniteSpell extends AbstractSpell {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
-                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDuration(spellLevel, caster), 1)),
+                Component.translatable("ui.irons_spellbooks.damage", getDamage(spellLevel, caster)),
                 Component.translatable("ui.reds_nether_spellbooks.burn_time", Utils.timeFromTicks(getFreezeTime(spellLevel, caster), 2)),
                 Component.translatable("ui.irons_spellbooks.max_victims", MAX_TARGETS)
         );
@@ -92,7 +91,7 @@ public class IgniteSpell extends AbstractSpell {
                 targetEntity.level().getEntitiesOfClass(LivingEntity.class, targetEntity.getBoundingBox().inflate(radius)).forEach((victim) -> {
                     if (targets.get() < MAX_TARGETS && victim != entity && victim.distanceToSqr(targetEntity) < radius * radius && !DamageSources.isFriendlyFireBetween(entity, victim)) {
                         SpellDamageSource damageSource = this.getDamageSource(entity);
-                        DamageSources.applyDamage(victim, 5, getDamageSource(entity).indirect().setFireTicks(getFreezeTime(spellLevel, entity)));
+                        DamageSources.applyDamage(victim, getDamage(spellLevel,entity), getDamageSource(entity).indirect().setFireTicks(getFreezeTime(spellLevel, entity)));
                         targets.incrementAndGet();
                     }
                 });
@@ -101,9 +100,10 @@ public class IgniteSpell extends AbstractSpell {
         super.onCast(world, spellLevel, entity, castSource, playerMagicData);
     }
 
-    public int getDuration(int spellLevel, LivingEntity caster) {
-        return (int) (getSpellPower(spellLevel, caster) * 20);
+    private float getDamage(int spellLevel, LivingEntity entity) {
+        return getSpellPower(spellLevel, entity) * .2f;
     }
+
 
     @Override
     public Vector3f getTargetingColor() {

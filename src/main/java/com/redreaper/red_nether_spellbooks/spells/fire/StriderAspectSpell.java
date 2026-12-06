@@ -1,16 +1,14 @@
 package com.redreaper.red_nether_spellbooks.spells.fire;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
+import com.redreaper.red_nether_spellbooks.effect.StriderWarmEffect;
 import com.redreaper.red_nether_spellbooks.init.ModMobEffects;
-import io.redspace.ironsspellbooks.IronsSpellbooks;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
-import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +26,8 @@ public class StriderAspectSpell extends AbstractSpell {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
+                Component.translatable("ui.reds_nether_spellbooks.extra_speed", Utils.stringTruncation(getStriderWarmAmplifier(spellLevel, caster), 0)),
+                Component.translatable("ui.reds_nether_spellbooks.healing_received", Utils.stringTruncation(getStriderWarmAmplifier(spellLevel, caster), 0)),
                 Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getSpellPower(spellLevel, caster) * 20, 1))
         );
     }
@@ -71,6 +71,10 @@ public class StriderAspectSpell extends AbstractSpell {
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         entity.addEffect(new MobEffectInstance(ModMobEffects.STRIDER_ASPECT, (int) (getSpellPower(spellLevel, entity) * 20), spellLevel - 1, false, false, true));
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+    }
+
+    public float getStriderWarmAmplifier(int spellLevel, LivingEntity caster) {
+        return spellLevel * StriderWarmEffect.SPEED * 100;
     }
 
     @Override

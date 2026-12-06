@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "reds_nether_spellbooks:banshee_spell_book"
+    "reds_nether_spellbooks:banshee_spell_book",
+    "reds_nether_spellbooks:treacherous_ritual_spell_book"
   ]
 }

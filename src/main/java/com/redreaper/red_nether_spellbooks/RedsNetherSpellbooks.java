@@ -93,6 +93,7 @@ public class RedsNetherSpellbooks {
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
                 CuriosRendererRegistry.register(ModItems.BANSHEE_SPELL_BOOK.get(), SpellBookCurioRenderer::new);
+                CuriosRendererRegistry.register(ModItems.TREACHEROUS_SPELL_BOOK.get(), SpellBookCurioRenderer::new);
             });
         }
     }

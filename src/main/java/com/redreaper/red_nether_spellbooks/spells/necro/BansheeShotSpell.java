@@ -2,7 +2,6 @@ package com.redreaper.red_nether_spellbooks.spells.necro;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.entity.spells.banshee_shot.ExtendedWillOWisp;
-import com.redreaper.red_nether_spellbooks.entity.spells.black_icicle.ExtendedBlackIcicle;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
@@ -84,6 +83,7 @@ public class BansheeShotSpell extends AbstractSpell {
         if (playerMagicData.getAdditionalCastData() instanceof TargetEntityCastData targetingData) {
             var targetEntity = targetingData.getTarget((ServerLevel) level);
             WillOWisp willOWisp = new WillOWisp(entity, level, targetEntity);
+            willOWisp.setPos(entity.position().add(0, entity.getEyeHeight() - willOWisp.getBoundingBox().getYsize() * .5f, 0));
             level.addFreshEntity(willOWisp);
         }
     }

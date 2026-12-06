@@ -1,4 +1,4 @@
-package com.redreaper.red_nether_spellbooks.entity.spells.firebolt_shotgun_pellet;
+package com.redreaper.red_nether_spellbooks.entity.pellets.firebolt_shotgun_pellet;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import net.jadenxgamer.netherexp.client.rendering.entity.PelletRenderer;

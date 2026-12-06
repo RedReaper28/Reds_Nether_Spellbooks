@@ -1,7 +1,8 @@
 package com.redreaper.red_nether_spellbooks.init;
 
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
-import com.redreaper.red_nether_spellbooks.entity.spells.firebolt_shotgun_pellet.FireboltPellet;
+import com.redreaper.red_nether_spellbooks.entity.pellets.arcane_shotgun_pellet.ArcanePellet;
+import com.redreaper.red_nether_spellbooks.entity.pellets.firebolt_shotgun_pellet.FireboltPellet;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.QuartzNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.SoulBurnNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.TreacherusNecklace;
@@ -9,6 +10,7 @@ import com.redreaper.red_nether_spellbooks.item.curios.necklace.WitheredConjurer
 import com.redreaper.red_nether_spellbooks.item.curios.ring.CombustionRing;
 import com.redreaper.red_nether_spellbooks.item.curios.ring.SpellPowerRing;
 import com.redreaper.red_nether_spellbooks.item.curios.spellbooks.BansheeSpellBookIte;
+import com.redreaper.red_nether_spellbooks.item.curios.spellbooks.TreacherousSpellBookItem;
 import net.jadenxgamer.netherexp.core.item.ShotgunShellItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -20,11 +22,16 @@ import java.util.function.Supplier;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS= DeferredRegister.createItems(RedsNetherSpellbooks.MOD_ID);
 
+    public static final Supplier<Item> ARCANE_SHELL = ITEMS.register("arcane_shotgun_shell", () ->
+            new ShotgunShellItem(ArcanePellet.class, new Item.Properties()));
+
     public static final Supplier<Item> FIREBOLT_SHELL = ITEMS.register("firebolt_shotgun_shell", () ->
             new ShotgunShellItem(FireboltPellet.class, new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> BANSHEE_SPELL_BOOK = ITEMS.register("banshee_spell_book",
             BansheeSpellBookIte::new);
+    public static final DeferredHolder<Item, Item> TREACHEROUS_SPELL_BOOK = ITEMS.register("treacherous_ritual_spell_book",
+            TreacherousSpellBookItem::new);
 
 
     public static final DeferredHolder<Item, Item> SPELL_POWER_RING = ITEMS.register("spell_power_ring",

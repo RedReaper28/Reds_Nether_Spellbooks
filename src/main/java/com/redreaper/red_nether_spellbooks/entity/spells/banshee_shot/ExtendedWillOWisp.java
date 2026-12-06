@@ -57,8 +57,6 @@ public class ExtendedWillOWisp extends WillOWisp {
         }
     }
 
-
-
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);

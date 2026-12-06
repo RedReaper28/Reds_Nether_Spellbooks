@@ -3,18 +3,18 @@ package com.redreaper.red_nether_spellbooks.init;
 import com.redreaper.red_nether_spellbooks.RedsNetherSpellbooks;
 import com.redreaper.red_nether_spellbooks.entity.living.soul_keeper.SoulKeeperEntity;
 import com.redreaper.red_nether_spellbooks.entity.living.summon.*;
+import com.redreaper.red_nether_spellbooks.entity.pellets.arcane_shotgun_pellet.ArcanePellet;
 import com.redreaper.red_nether_spellbooks.entity.spells.banshee_shot.ExtendedWillOWisp;
 import com.redreaper.red_nether_spellbooks.entity.spells.black_icicle.ExtendedBlackIcicle;
 import com.redreaper.red_nether_spellbooks.entity.spells.ebony_shatter.EbonyShatterEntity;
 import com.redreaper.red_nether_spellbooks.entity.spells.ecto_bomb.SoulBomb;
 import com.redreaper.red_nether_spellbooks.entity.spells.ecto_bomb.SoulField;
-import com.redreaper.red_nether_spellbooks.entity.spells.firebolt_shotgun_pellet.FireboltPellet;
+import com.redreaper.red_nether_spellbooks.entity.pellets.firebolt_shotgun_pellet.FireboltPellet;
+import com.redreaper.red_nether_spellbooks.entity.spells.magma_ricochet.MagmaCreamBallProjectile;
 import com.redreaper.red_nether_spellbooks.entity.spells.phantasm_bolt.PhasmoBoltEntity;
 import com.redreaper.red_nether_spellbooks.entity.spells.pyroclast_daggers.PyroclastDaggerProjectile;
 import com.redreaper.red_nether_spellbooks.entity.spells.soul_firebolt.SoulFireboltProjectile;
-import io.redspace.ironsspellbooks.IronsSpellbooks;
-import io.redspace.ironsspellbooks.entity.spells.firebolt.FireboltProjectile;
-import io.redspace.ironsspellbooks.entity.spells.magic_arrow.MagicArrowProjectile;
+import com.redreaper.red_nether_spellbooks.entity.spells.treacherou_firebolt.TreacherousFireboltProjectile;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -28,11 +28,23 @@ public class ModEntities {
     private static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ENTITY_TYPE, RedsNetherSpellbooks.MOD_ID);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ArcanePellet>> ARCANE_PELLET =
+            ENTITIES.register("arcane_pellet", () -> EntityType.Builder.<ArcanePellet>of(ArcanePellet::new, MobCategory.MISC).fireImmune()
+                    .sized(0.7F, 0.6F).eyeHeight(0.3F)
+                    .clientTrackingRange(8)
+                    .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "arcane_pellet").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<FireboltPellet>> FIREBOLT_PELLET =
             ENTITIES.register("firebolt_pellet", () -> EntityType.Builder.<FireboltPellet>of(FireboltPellet::new, MobCategory.MISC).fireImmune()
                     .sized(0.7F, 0.6F).eyeHeight(0.3F)
                     .clientTrackingRange(8)
                     .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "firebolt_pellet").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TreacherousFireboltProjectile>> TREACHEROUS_FIREBOLT_PROJECTILE =
+            ENTITIES.register("treacherous_firebolt", () -> EntityType.Builder.<TreacherousFireboltProjectile>of(TreacherousFireboltProjectile::new, MobCategory.MISC)
+                    .sized(.5f, .5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "treacherous_firebolt").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SoulFireboltProjectile>> SOUL_FIREBOLT_PROJECTILE =
             ENTITIES.register("soul_firebolt", () -> EntityType.Builder.<SoulFireboltProjectile>of(SoulFireboltProjectile::new, MobCategory.MISC)
@@ -57,6 +69,12 @@ public class ModEntities {
                     .sized(.8f, .8f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "phasmo_bolt").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MagmaCreamBallProjectile>> MAGMA_CREAM_BALL =
+            ENTITIES.register("magma_cream_ball", () -> EntityType.Builder.<MagmaCreamBallProjectile>of(MagmaCreamBallProjectile::new, MobCategory.MISC)
+                    .sized(.5f, .5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(RedsNetherSpellbooks.MOD_ID, "magma_cream_ball").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PyroclastDaggerProjectile>> PYROCLAST_DAGGER =
             ENTITIES.register("pyroclast_dagger", () -> EntityType.Builder.<PyroclastDaggerProjectile>of(PyroclastDaggerProjectile::new, MobCategory.MISC)

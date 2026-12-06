@@ -1,0 +1,27 @@
+{
+  "type": "irons_spellbooks:append_loot",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "netherexp:archaeology/bastion_remnant"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "netherexp:archaeology/beast_skull_rare"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "netherexp:archaeology/fortress"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "netherexp:archaeology/mega_fossil_rare"
+        }
+      ]
+    }
+  ],
+  "key": "irons_spellbooks:chests/additional_nether_loot"
+}
