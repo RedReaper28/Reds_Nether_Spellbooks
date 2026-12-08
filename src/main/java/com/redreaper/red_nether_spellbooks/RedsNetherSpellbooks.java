@@ -2,6 +2,8 @@ package com.redreaper.red_nether_spellbooks;
 
 import com.redreaper.red_nether_spellbooks.init.*;
 import com.redreaper.red_nether_spellbooks.loot.ModLootModifiers;
+import io.redspace.ironsspellbooks.item.SpellBook;
+import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import io.redspace.ironsspellbooks.render.SpellBookCurioRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -92,8 +94,7 @@ public class RedsNetherSpellbooks {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
-                CuriosRendererRegistry.register(ModItems.BANSHEE_SPELL_BOOK.get(), SpellBookCurioRenderer::new);
-                CuriosRendererRegistry.register(ModItems.TREACHEROUS_SPELL_BOOK.get(), SpellBookCurioRenderer::new);
+                ModItems.getIronsItems().stream().filter(item -> item.get() instanceof SpellBook).forEach((item) -> CuriosRendererRegistry.register(item.get(), SpellBookCurioRenderer::new));
             });
         }
     }

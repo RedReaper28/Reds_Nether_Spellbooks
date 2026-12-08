@@ -1,0 +1,16 @@
+{
+  "type": "reds_nether_spellbooks:replace_loot",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:gameplay/piglin_bartering"
+        }
+      ]
+    }
+  ],
+  "loot_table": "reds_nether_spellbooks:entities/additional_piglin_bartering",
+  "chanceToReplace": 0.25
+}

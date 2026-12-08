@@ -21,8 +21,10 @@ public class ModCreativeTabs {
                         output.accept(ModItems.ARCANE_SHELL.get());
                         output.accept(ModItems.BLOOD_SHELL.get());
                         output.accept(ModItems.FIREBOLT_SHELL.get());
+                        output.accept(ModItems.PIGLIN_SPELL_BOOK.get());
                         output.accept(ModItems.BANSHEE_SPELL_BOOK.get());
                         output.accept(ModItems.TREACHEROUS_SPELL_BOOK.get());
+                        output.accept(ModItems.SORCERER_STAFF.get());
                         output.accept(ModItems.SPELL_POWER_RING.get());
                         output.accept(ModItems.COMBUSTION_RING.get());
                         output.accept(ModItems.HAUNTING_RING.get());

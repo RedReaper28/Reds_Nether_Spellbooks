@@ -31,18 +31,18 @@ public class TreacherousFireboltSpell extends AbstractSpell {
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
-            .setMinRarity(SpellRarity.COMMON)
+            .setMinRarity(SpellRarity.UNCOMMON)
             .setSchoolResource(SchoolRegistry.BLOOD_RESOURCE)
             .setMaxLevel(10)
             .setCooldownSeconds(1)
             .build();
 
     public TreacherousFireboltSpell() {
-        this.manaCostPerLevel = 2;
-        this.baseSpellPower = 12;
+        this.manaCostPerLevel = 1;
+        this.baseSpellPower = 8;
         this.spellPowerPerLevel = 1;
         this.castTime = 0;
-        this.baseManaCost = 10;
+        this.baseManaCost = 6;
     }
 
     @Override

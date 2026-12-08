@@ -6,8 +6,13 @@ import com.redreaper.red_nether_spellbooks.init.ModMobEffects;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.SoulBurnNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.TreacherusNecklace;
 import com.redreaper.red_nether_spellbooks.item.curios.necklace.WitheredConjurerNecklace;
+import com.redreaper.red_nether_spellbooks.item.curios.spellbooks.PiglinSpellBookItem;
+import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
+import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
@@ -54,7 +59,13 @@ public class ServerEvents {
                     }
                 }
 
-                if (ASUtils.hasCurio(player, ModItems.SOUL_BURN_NECKLACE.get()) && (!player.getCooldowns().isOnCooldown(ModItems.SOUL_BURN_NECKLACE.get()))) {
+                if (ASUtils.hasCurio(player, ModItems.PIGLIN_SPELL_BOOK.get())) {
+                    if (event.getSource() instanceof SpellDamageSource) {
+                        event.setAmount(event.getAmount() * 1.5f);
+                    }
+                }
+
+                    if (ASUtils.hasCurio(player, ModItems.SOUL_BURN_NECKLACE.get()) && (!player.getCooldowns().isOnCooldown(ModItems.SOUL_BURN_NECKLACE.get()))) {
                     if (event.getSource().is(ISSDamageTypes.FIRE_MAGIC)) {
                         target.setData(JNEAttachmentTypes.LAST_FIRE.get(), ResourceLocation.parse("minecraft:soul_fire"));
                         Utils.addEffectStack(target, MobEffectRegistry.SOUL_BURN, 10, 30 * 20);
@@ -82,6 +93,22 @@ public class ServerEvents {
             if (server) player.getPersistentData().putBoolean(ACTIVE_TAG, true);
         } else if (server && player.getPersistentData().getBoolean(ACTIVE_TAG)) {
             player.getPersistentData().remove(ACTIVE_TAG);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onCast(SpellOnCastEvent event)
+    {
+        var originalManaCost = event.getOriginalManaCost();
+        var spell = SpellRegistry.getSpell(event.getSpellId());
+        var caster = event.getEntity();
+
+
+        var CURIOS = ((PiglinSpellBookItem) ModItems.PIGLIN_SPELL_BOOK.get());
+        if (CURIOS.isEquippedBy(caster))
+        {
+                int newManaCost = (int) (originalManaCost * 1.5f);
+                event.setManaCost(newManaCost);
         }
     }
 

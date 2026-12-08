@@ -64,7 +64,9 @@ public class TreacherousFireboltProjectile extends AbstractMagicProjectile {
         super.onHitEntity(entityHitResult);
         var target = entityHitResult.getEntity();
         DamageSources.applyDamage(target, getDamage(), ModSpells.TREACHEROUS_FIREBOLT.get().getDamageSource(this, getOwner()));
-        target.setData(JNEAttachmentTypes.LAST_FIRE.get(), ResourceLocation.parse("netherexp:treacherous_fire"));
+        if (target instanceof LivingEntity livingTarget) {
+            target.setData(JNEAttachmentTypes.LAST_FIRE.get(), ResourceLocation.parse("netherexp:treacherous_fire"));
+        }
         consumeEntityImpact(entityHitResult, true);
     }
 

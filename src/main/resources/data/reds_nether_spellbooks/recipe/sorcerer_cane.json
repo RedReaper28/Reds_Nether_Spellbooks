@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " AC",
+    " CG",
+    "CG "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:warped_planks"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "A": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "result": {
+    "id": "reds_nether_spellbooks:sorcerer_cane",
+    "count": 1
+  }
+}

@@ -1,6 +1,9 @@
 {
+  "item.reds_nether_spellbooks.piglin_spell_book": "Piglin Bible",
+  "item.reds_nether_spellbooks.piglin_spell_book.desc": "Increases the mana cost of all spells by 50% but increases Spell Damage by 50%",
   "item.reds_nether_spellbooks.banshee_spell_book": "Banshee Summon Instructions",
   "item.reds_nether_spellbooks.treacherous_ritual_spell_book": "Treacherous Rituals Compendium",
+  "item.reds_nether_spellbooks.sorcerer_cane": "Sorcerer's Cane",
   "item.reds_nether_spellbooks.spell_power_ring": "Ring of Power",
   "item.reds_nether_spellbooks.combustion_ring": "Ring of Combustion",
   "item.reds_nether_spellbooks.combustion_ring.desc": "When attacked, emit a damaging wave of fire. Deals 25% of the damage received",

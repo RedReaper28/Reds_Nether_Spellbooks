@@ -30,18 +30,18 @@ public class SoulFireboltSpell extends AbstractSpell {
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
-            .setMinRarity(SpellRarity.COMMON)
+            .setMinRarity(SpellRarity.UNCOMMON)
             .setSchoolResource(SchoolRegistry.BLOOD_RESOURCE)
             .setMaxLevel(10)
-            .setCooldownSeconds(1)
+            .setCooldownSeconds(3)
             .build();
 
     public SoulFireboltSpell() {
-        this.manaCostPerLevel = 2;
-        this.baseSpellPower = 12;
+        this.manaCostPerLevel = 3;
+        this.baseSpellPower = 15;
         this.spellPowerPerLevel = 1;
         this.castTime = 0;
-        this.baseManaCost = 10;
+        this.baseManaCost = 15;
     }
 
     @Override
